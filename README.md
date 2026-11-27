@@ -219,11 +219,28 @@ npm i -g @clipy/cli
 clipy models download english-fast          # on-device speech, one-time download
 clipy speech install                        # the engine that runs it (about 35 MB)
 clipy record --local --max 120              # press Enter or Ctrl-C to stop
+clipy record --local --max 120 --mic         # optional: also capture microphone audio
 ```
 
 The last line prints the path of `recording.arec`. Give that path to your
 agent. `clipy context import demo.mov --local` does the same for a video file,
 and `clipy local status` shows your settings.
+
+**Tested on:** macOS 26.3.1 (Apple silicon), Node.js 24.11.0, FFmpeg 9.1.
+The local capture fixes in this checkout were verified with screen recording,
+screenshot extraction and on-device transcription.
+
+**macOS troubleshooting**
+
+- If screen capture fails, allow your terminal app under System Settings >
+  Privacy & Security > Screen Recording. Quit and reopen the terminal after
+  changing permissions.
+- Microphone capture is opt-in: pass `--mic` to `clipy record`. If the
+  transcript is empty or unexpectedly quiet, allow your terminal app under
+  System Settings > Privacy & Security > Microphone, then check System
+  Settings > Sound > Input and select the microphone you want Clipy to use.
+- Run `clipy local status` to check that FFmpeg, the local speech engine and
+  the downloaded transcription model are ready.
 
 To let a model pick spoken moments too ("this button", "it breaks here"), point
 Clipy at a model you run yourself:
